@@ -6,12 +6,12 @@ You can access all the code from [OOI-UI](https://github.com/asascience-open/ooi
 Preliminary requirements in order to run the UI.
 ### python
 1. Create new virtual environment: mkvirtualenv newname
-      Activate or switch virtual environment: workon newname(othername) 
+      *Activate or switch virtual environment: workon newname(othername) 
 2. Pip install requirements in requirements.txt: /ooi-ui$ pip install -r requirements.txt
 
 ### JavaScript
 1. Install Node.js: [Nodejs](http://nodejs.org/)
-      Node.js comes with Node Package Manager(npm). Npm installs additional
+      *Node.js comes with Node Package Manager(npm). Npm installs additional
       packages for node.js.
 
 2. Install Packages for Node:
