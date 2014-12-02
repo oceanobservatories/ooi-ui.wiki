@@ -1,7 +1,6 @@
 #OOI Science User Interface
 You can access all the code from [OOI-UI](https://github.com/asascience-open/ooi-ui).
 
-
 ## Setup 
 Preliminary requirements in order to run the UI.
 ### python
@@ -22,7 +21,7 @@ Activate or switch virtual environment:
       >Node.js comes with Node Package Manager(npm). Npm installs additional
       >packages for node.js.
 
-2. Install Packages for Node:
+2. Install Packages for Node (optional):
 >This will return a list of available packages.     
 
         $ npm search (package) 
@@ -34,7 +33,6 @@ Activate or switch virtual environment:
 3. Install bower: 
       >Requires Node and npm and Git. 
         
-
           $ npm install -g bower
    
 4. Install bower components:
