@@ -33,15 +33,16 @@ Activate or switch virtual environment:
 
 3. Install bower: 
       >Requires Node and npm and Git. 
-        $ npm install -g bower
+        
+
+          $ npm install -g bower
    
 4. Install bower components:
     
 
-      >In /ooi-ui/ooiui/science$ 
+         /ooi-ui/ooiui/science$ bower install
 
-        bower install
-      >Install all required JavaScript libraries in static/components in order to run the UI.
+      >Installs all required JavaScript libraries in static/components in order to run the UI.
 
 #### To run
       /ooi-ui/ooiui/science$ python app.py
