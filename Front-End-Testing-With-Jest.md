@@ -2,14 +2,14 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
-- [Jest | PAINLESS JAVASCRIPT UNIT TESTING](#jest-|-painless-javascript-unit-testing)
+- [Jest | Painless Javascript Testing](#jest-|-painless-javascript-unit-testing)
 - [Instulation](#instulation)
 - [Setup](#setup)
 - [Execution](#execution)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-## Jest | PAINLESS JAVASCRIPT UNIT TESTING
+## Jest | Painless Javascript Testing
 * Familiar Approach: Built on top of the Jasmine test framework, using familiar expect(value).toBe(other) assertions
 
 * Mock by Default: Automatically mocks CommonJS modules returned by require(), making most existing code testable
