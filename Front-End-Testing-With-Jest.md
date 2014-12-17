@@ -36,7 +36,8 @@ To install Jest:
 ## Setup
 1. Create a directory `__tests__/`.
   * This is where you will keep your individual tests.
-## Execution
+
+## Execution   
 1. Run `npm test`
   * You should see a result similar to this:   
   `[PASS] __tests__/name-of-your-test.js (0.015s)`
