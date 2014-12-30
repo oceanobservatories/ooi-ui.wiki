@@ -5,6 +5,7 @@ Jasmine is a Behavior Driven Development testing framework for JavaScript. It do
 The Jasmine Python package contains helper code for developing Jasmine projects for Python-based web projects (Django, Flask, etc.) or for JavaScript projects where Python is a welcome partner. It serves up a project's Jasmine suite in a browser so you can focus on your code instead of manually editing script tags in the Jasmine runner HTML file.
 
 ##Installation
+###First install Jamsmin.js
 To install Jasmine on your local box:
 
 * Clone Jasmine - git clone https://github.com/pivotal/jasmine.git
@@ -14,3 +15,12 @@ To install Jasmine on your local box:
 
 * Change directory - cd my-project/jasmine
 * Unzip the dist - unzip jasmine-standalone-2.1.3.zip
+
+###Now install Jasmine python egg
+1. Install Jasmine python egg:  
+`pip install jasmine`  
+2. Setup your specs. From the directory that contains your `app.py` file run:  
+`jasmine-install`  
+This creates the following:  
+`./spec/javascrpts/**`  
+`./spec/javascrpts/suport/jasmine.yml`
