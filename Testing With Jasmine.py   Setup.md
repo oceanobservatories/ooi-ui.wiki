@@ -22,5 +22,9 @@ To install Jasmine on your local box:
 2. Setup your specs. From the directory that contains your `app.py` file run:  
 `jasmine-install`  
 This creates the following:  
-`./spec/javascrpts/**`  
-`./spec/javascrpts/suport/jasmine.yml`
+`/spec/javascripts/**`  
+`/spec/javascripts/suport/jasmine.yml`
+
+##Editing YAML
+Open `/spec/javascripts/suport/jasmine.yml`
+
