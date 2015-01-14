@@ -4,7 +4,7 @@ You can access all the code from [OOI-UI](https://github.com/asascience-open/ooi
 ## Setup 
 Preliminary requirements in order to run the UI.
 ### python
-1. Create new virtual environment: 
+1. Create new virtual environment, this assumes you have virtualenvwrapper (I recommend virtualenvburrito): 
          
          mkvirtualenv newname
 
@@ -17,37 +17,35 @@ Activate or switch virtual environment:
          /ooi-ui$ pip install -r requirements.txt
 
 ### JavaScript
-1. Install Node.js: [Nodejs](http://nodejs.org/)
-      >Node.js comes with Node Package Manager(npm). Npm installs additional
-      >packages for node.js.
+1. Install NPM [Node Package Manager](http://nodejs.org/)
+2. To install the dependent node packages, in the root of the project run
+```
+npm install -g grunt-cli
+npm install -g bower
 
-2. Install Packages for Node (optional):
->This will return a list of available packages.     
+npm install
+```
 
-        $ npm search (package) 
+3. Install bower components:
+```
+bower install
+```
 
- >To install package   
+### To build the production assets
 
-        $ npm install (package)
+```
+grunt concat
+```
 
-3. Install bower: 
-      >Requires Node and npm and Git. 
-        
-          $ npm install -g bower
-   
-4. Install bower components:
-    
-
-         /ooi-ui/ooiui/science$ bower install
-
-      >Installs all required JavaScript libraries in static/components in order to run the UI.
-
-#### To run
-      /ooi-ui/ooiui/science$ python app.py
+### To run the project
+```
+python app.py -s
+```
 
 
 ##### To view in your browser
 [Click here](http://localhost:5000/)
  
  
+
 
