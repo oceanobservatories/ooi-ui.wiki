@@ -31,10 +31,10 @@ The following describes the process by which the OOI UI and associated OOI UI Se
 `sudo docker build --no-cache=true -t="oceanzus/ooi_ui_services_deploy:v1" .`
 
 ### Launch Container
-`sudo docker run -e HOST_IP=0.0.0.0 -e PG_CONNECTION=ooiui:ooiui@ooiuidb -e DBNAME=ooiuidev -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1`
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DBNAME=ooiuidev -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1`
 
 ### Optional - Manual Container Startup
-`sudo docker run -e HOST_IP=0.0.0.0 -e PG_CONNECTION=ooiui:ooiui@ooiuidb -e DBNAME=ooiuidev -t -i --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1 /bin/bash`
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DBNAME=ooiuidev -t -i --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1 /bin/bash`
 
 `./start_ooi-ui-services.sh`
 
