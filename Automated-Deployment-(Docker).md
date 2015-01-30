@@ -3,6 +3,7 @@ The following describes the process by which the OOI UI and associated OOI UI Se
 
 ### TODO:
 * Add support for building containers against specific branch or tag
+* Check if there is already a running container before launching a new one?
 
 ## Host Configuration
 Start with any Linux-based OS or on Windows Boot2Docker
