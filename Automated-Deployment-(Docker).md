@@ -2,13 +2,17 @@
 The following describes the process by which the OOI UI and associated OOI UI Services and database server are built and launched in order to obtain a complete distribution of the OOI UI.
 
 ### TODO:
-* Add PostgreSQL username and password to Docker launch parameters for first time configuration of the database
-* Create database and enable PostGIS in Docker file
-* Add ooi-ui-services /db SQL script installations to ooiuidb container in the startup script
 * Add support for building containers against specific branch or tag
 
+## Host Configuration
+Start with any Linux-based OS or on Windows Boot2Docker
+
+`yum -y install docker`
+
+`yum -y install git`
+
 ## Step 1: Launch PostgreSQL Service
-### Build Image
+### Build Image or Fetch from DockerHub
 `git clone https://github.com/oceanzus/docker-postgis.git`
 
 `sudo docker build --no-cache=true -t="oceanzus/docker_postgis:v1" .`
