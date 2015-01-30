@@ -20,14 +20,14 @@ Start with any Linux-based OS or on Windows Boot2Docker
 ### Launch Container
 `mkdir $HOME/postgres_data`
 
-`sudo docker run -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1 -c export declare -x USERNAME="ooiui" declare -x PASS="ooiui"`
+`sudo docker run -e USERNAME=<username> -e PASS=<password> -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1`
 
 ### Optional - Connect to Container (psql)
 `sudo docker ps`
 
 `sudo docker inspect <container id>`
 
-`psql -h <ip from inspect> -U ooiui -W postgres`
+`psql -h <ip from inspect> -U <username> -W postgres`
 
 ## Step 2: Run OOI UI Services
 ### Build Image
