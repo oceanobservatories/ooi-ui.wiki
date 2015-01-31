@@ -19,19 +19,7 @@ Install supervisord
 Edit or create /etc/default/docker and add this line:
 `DOCKER_OPTS="-r=false $DOCKER_OPTS"`
 
-Edit /etc/supervisord.conf and add:
-
-`[program:ooiuidb]
-autorestart=true
-autostart=true
-command=sudo docker run -e USERNAME=ooiui -e PASS=ooiui -a stdout -a stderr --rm=true -d --name ooiuidb -v
-$HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1
-user=ooiui
-log_stdout=true             ; if true, log program stdout (default true)
-log_stderr=true             ; if true, log program stderr (def false)
-logfile=/var/log/ooiuidb.log    ; child log path, use NONE for none; default AUTO
-logfile_maxbytes=1MB        ; max # logfile bytes b4 rotation (default 50MB)
-logfile_backups=10          ; # of logfile backups (default 10)`
+Edit /etc/supervisord.conf
 
 ## Step 1: Launch PostgreSQL Service
 ### Build Image or Fetch from DockerHub
