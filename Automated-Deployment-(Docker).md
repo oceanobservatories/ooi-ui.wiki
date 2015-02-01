@@ -29,7 +29,13 @@ Edit /etc/supervisord.conf
 ### Launch Container
 `mkdir $HOME/postgres_data`
 
-`sudo docker run -e USERNAME=<username> -e PASS=<password> -a stdout -a stderr --rm=true -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1`
+from command line:
+
+`sudo docker run -e USERNAME=<username> -e PASS=<password> -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1`
+
+using supervisord:
+
+`sudo docker run -e USERNAME=<username> -e PASS=<password> -a stdout -a stderr --rm=true --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis:v1`
 
 ### Optional - Connect to Container (psql)
 `sudo docker ps`
@@ -45,7 +51,13 @@ Edit /etc/supervisord.conf
 `sudo docker build --no-cache=true -t="oceanzus/ooi_ui_services_deploy:v1" .`
 
 ### Launch Container
-`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DB_NAME=<database name> -e DB_RESET=<true|false> -a stdout -a stderr --rm=true -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1`
+from command line:
+
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DB_NAME=<database name> -e DB_RESET=<true|false> -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1`
+
+using supervisord:
+
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DB_NAME=<database name> -e DB_RESET=<true|false> -a stdout -a stderr --rm=true --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1`
 
 ### Optional - Manual Container Startup
 `sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=<port> -e DB_USER=<user> -e DB_PASS=<password> -e DB_HOST=<url> -e DB_NAME=<database name> -e DB_RESET=<true|false> -t -i --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi_ui_services_deploy:v1 /bin/bash`
@@ -58,7 +70,14 @@ Edit /etc/supervisord.conf
 
 `sudo docker build --no-cache=true -t="oceanzus/ooi_ui_deploy:v1" .`
 ### Launch Container
-`sudo docker run -a stdout -a stderr --rm=true -d -p <host external ip>:5000:5000 --name ooiui --link ooiuiservices:ooiuiservices oceanzus/ooi_ui_deploy:v1`
+
+from command line:
+
+`sudo docker run -d -p <host external ip>:5000:5000 --name ooiui --link ooiuiservices:ooiuiservices oceanzus/ooi_ui_deploy:v1`
+
+from supervisord:
+
+`sudo docker run -a stdout -a stderr --rm=true -p <host external ip>:5000:5000 --name ooiui --link ooiuiservices:ooiuiservices oceanzus/ooi_ui_deploy:v1`
 
 ### Optional - Manual Container Startup
 `sudo docker run -t -i -p <host external ip>:5000:5000 --name ooiui --link ooiuiservices:ooiuiservices oceanzus/ooi_ui_deploy:v1 /bin/bash`
