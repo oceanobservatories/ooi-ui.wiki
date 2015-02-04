@@ -87,11 +87,14 @@ from supervisord:
 
 ***
 
+### Stop ALL Docker Containers
+`sudo docker stop $(sudo docker ps -a -q)`
+
 ### Remove ALL Docker containers
-`sudo docker rm $(docker ps -a -q)`
+`sudo docker rm $(sudo docker ps -a -q)`
 
 ### Remove ALL Docker images
-`sudo docker rmi $(docker images -q)`
+`sudo docker rmi $(sudo docker images -q)`
 
 ***
 
@@ -141,3 +144,13 @@ Add the following:
 * Start the HAProxy load balancer bound to the EC2 internal (eth0) IP address on port 80
 
 `sudo docker run -d --link ooiui1:ooiui1 --link ooiui2:ooiui2 --name ooiui-haproxy -e PORT=5000 -p 10.181.61.91:80:80 oceanzus/haproxy`
+
+### How to update a deployment
+
+* Stop all Docker containers
+`sudo docker stop $(sudo docker ps -a -q)`
+
+* Remove all Docker containers
+`sudo docker rm $(sudo docker ps -a -q)`
+
+* Start all Docker containers as we did above and the latest Docker image will be retreived
