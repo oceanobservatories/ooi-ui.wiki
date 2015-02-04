@@ -85,8 +85,59 @@ from supervisord:
 `./start_ooi-ui.sh`
 
 
+***
+
 ### Remove ALL Docker containers
 `sudo docker rm $(docker ps -a -q)`
 
 ### Remove ALL Docker images
 `sudo docker rmi $(docker images -q)`
+
+***
+
+## Deployment Example using Docker Hub Images on New CentOS 6.x Server/VM
+* Create CentOS 6.x Server or VM
+* Log in as root
+* Make sure root volume is proper size if larger than default (EC2-related)
+
+`sudo resize2fs /dev/xvde`
+
+* Install Docker and set-up ooiui user
+`yum -y install epel-release`
+
+`yum -y install docker-io`
+
+`chkconfig docker on`
+
+`service docker start`
+
+`adduser ooiui`
+
+`vi /etc/sudoers`
+
+Add the following:
+`ooiui   ALL=(ALL)       NOPASSWD: ALL`
+
+`su - ooiui`
+
+`mkdir $HOME/postgres_data`
+
+* Start the PostgreSQL container
+
+`sudo docker run -e USERNAME=ooiui -e PASS=ooiui -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis`
+
+* Start the ooi-ui-services container
+
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=5432 -e DB_USER=ooiui -e DB_PASS=ooiui -e DB_HOST=ooiuidb -e DB_NAME=ooiuidev -e DB_RESET=true -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi-ui-services-deploy`
+
+* Start the first ooi-ui container
+
+`sudo docker run -d --name ooiui1 --link ooiuiservices:ooiuiservices oceanzus/ooi-ui-deploy`
+
+* Start the second ooi-ui container
+
+`sudo docker run -d --name ooiui2 --link ooiuiservices:ooiuiservices oceanzus/ooi-ui-deploy`
+
+* Start the HAProxy load balancer bound to the EC2 internal (eth0) IP address on port 80
+
+`sudo docker run -d --link ooiui1:ooiui1 --link ooiui2:ooiui2 --name ooiui-haproxy -e PORT=5000 -p 10.181.61.91:80:80 oceanzus/haproxy`
