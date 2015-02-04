@@ -145,7 +145,7 @@ Add the following:
 
 `sudo docker run -d --link ooiui1:ooiui1 --link ooiui2:ooiui2 --name ooiui-haproxy -e PORT=5000 -p 10.181.61.91:80:80 oceanzus/haproxy`
 
-### How to update a deployment
+### How to do a full deployment update
 
 * Stop all Docker containers
 `sudo docker stop $(sudo docker ps -a -q)`
@@ -153,4 +153,15 @@ Add the following:
 * Remove all Docker containers
 `sudo docker rm $(sudo docker ps -a -q)`
 
-* Start all Docker containers as we did above and the latest Docker image will be retreived
+* Pull the latest images from Docker Hub
+`sudo docker pull oceanzus/docker_postgis`
+
+`sudo docker pull oceanzus/ooi-ui-services-deploy`
+
+`sudo docker pull oceanzus/ooi-ui-deploy`
+
+`sudo docker pull oceanzus/haproxy`
+
+Note that the postgresql container (ooiuidb in this example) will use the existing database files in $HOME/postgres_data and DB_RESET=true could be changed to DB_RESET=false if ooi-ui-services-deploy was not updated.
+
+* Start all Docker containers as we did above
