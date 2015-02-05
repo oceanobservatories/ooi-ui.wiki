@@ -22,6 +22,8 @@ Start with any Linux-based OS or on Windows Boot2Docker
 
 `echo_supervisord_conf > /etc/supervisord.conf`
 
+* Edit supervisord.conf appropriately
+
 `vi /etc/rc.d/init.d/supervisord`
 
     #!/bin/bash
@@ -82,6 +84,8 @@ Start with any Linux-based OS or on Windows Boot2Docker
 `chmod 755 /etc/rc.d/init.d/supervisord`
 
 `easy_install superlance`
+
+* Make sure iptables is updated to allow port 9001
 
 ## Step 1: Launch PostgreSQL Service
 ### Build Image or Fetch from DockerHub
