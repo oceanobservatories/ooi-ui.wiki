@@ -14,12 +14,74 @@ Start with any Linux-based OS or on Windows Boot2Docker
 
 `yum -y install git`
 
-Install supervisord
+* Install supervisord
 
-Edit or create /etc/default/docker and add this line:
-`DOCKER_OPTS="-r=false $DOCKER_OPTS"`
+`yum -y install python-setuptools`
 
-Edit /etc/supervisord.conf
+`easy_install supervisor`
+
+`echo_supervisord_conf > /etc/supervisord.conf`
+
+`vi /etc/rc.d/init.d/supervisord`
+
+    #!/bin/bash
+
+    . /etc/init.d/functions
+
+    DAEMON=/usr/bin/supervisord
+    PIDFILE=/var/run/supervisord.pid
+
+    [ -x "$DAEMON" ] || exit 0
+
+    start() {
+            echo -n "Starting supervisord: "
+            if [ -f $PIDFILE ]; then
+                    PID=`cat $PIDFILE`
+                    echo supervisord already running: $PID
+                    exit 2;
+            else
+                    daemon  $DAEMON --pidfile=$PIDFILE -c /etc/supervisord.conf
+                    RETVAL=$?
+                    echo
+                    [ $RETVAL -eq 0 ] && touch /var/lock/subsys/supervisord
+                    return $RETVAL
+            fi
+
+    }
+
+    stop() {
+            echo -n "Shutting down supervisord: "
+            echo
+            killproc -p $PIDFILE supervisord
+            echo
+            rm -f /var/lock/subsys/supervisord
+            return 0
+    }
+
+    case "$1" in
+        start)
+            start
+            ;;
+        stop)
+            stop
+            ;;
+        status)
+            status supervisord
+            ;;
+        restart)
+            stop
+            start
+            ;;
+        *)
+            echo "Usage:  {start|stop|status|restart}"
+            exit 1
+            ;;
+    esac
+    exit $?
+
+`chmod 755 /etc/rc.d/init.d/supervisord`
+
+`easy_install superlance`
 
 ## Step 1: Launch PostgreSQL Service
 ### Build Image or Fetch from DockerHub
