@@ -172,6 +172,7 @@ from supervisord:
 `sudo resize2fs /dev/xvde`
 
 * Install Docker and set-up ooiui user
+
 `yum -y install epel-release`
 
 `yum -y install docker-io`
@@ -188,6 +189,10 @@ Add the following:
 `ooiui   ALL=(ALL)       NOPASSWD: ALL`
 
 `su - ooiui`
+
+* Run the Docker management app DockerUI (optional)
+
+`sudo docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock dockerui/dockerui`
 
 `mkdir $HOME/postgres_data`
 
