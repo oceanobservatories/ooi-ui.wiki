@@ -3,6 +3,7 @@
 
 ## Registering an new User Account
 1. Select "Register" from the user dropdown.
+![Register](images/register_user.png)
 2. Fill out the form for the new user account to be created.
 3. Click submit
 4. An administrator will log in.
