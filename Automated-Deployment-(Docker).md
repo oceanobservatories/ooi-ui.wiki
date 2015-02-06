@@ -200,9 +200,9 @@ Add the following:
 
 `sudo docker run -e USERNAME=ooiui -e PASS=ooiui -d --name ooiuidb -v $HOME/postgres_data:/var/lib/postgresql oceanzus/docker_postgis`
 
-* Start the ooi-ui-services container
+* Start the ooi-ui-services container (remember to use your own IP address in the -p option)
 
-`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=5432 -e DB_USER=ooiui -e DB_PASS=ooiui -e DB_HOST=ooiuidb -e DB_NAME=ooiuidev -e DB_RESET=true -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi-ui-services-deploy`
+`sudo docker run -e HOST_IP=0.0.0.0 -e DB_PORT=5432 -e DB_USER=ooiui -e DB_PASS=ooiui -e DB_HOST=ooiuidb -e DB_NAME=ooiuidev -e DB_RESET=true -p 10.181.61.91:4000:4000 -d --name ooiuiservices --link ooiuidb:ooiuidb oceanzus/ooi-ui-services-deploy`
 
 * Start the first ooi-ui container
 
