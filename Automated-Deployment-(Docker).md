@@ -14,7 +14,7 @@ Start with any Linux-based OS or on Windows Boot2Docker
 
 `yum -y install git`
 
-* Install supervisord
+* Install supervisord (optional)
 
 `yum -y install python-setuptools`
 
