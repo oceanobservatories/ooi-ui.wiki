@@ -8,6 +8,8 @@ The following describes the process by which the OOI UI and associated OOI UI Se
 ## Host Configuration
 Start with any Linux-based OS or on Windows Boot2Docker
 
+`yum -y install epel-release`
+
 `yum -y install docker`
 
 `chkconfig docker on`
