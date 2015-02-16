@@ -2,95 +2,83 @@
 The following describes the process by which the OOI UI and associated OOI UI Services and database server are built and launched in order to obtain a complete distribution of the OOI UI.
 
 ### TODO:
-* Add support for building containers against specific branch or tag
-* Check if there is already a running container before launching a new one?
+* Add support for launching the OOI UI stack for a specific release
+
 
 ## Host Configuration
-Start with any Linux-based OS or on Windows Boot2Docker
+These instructions are meant to be used on a CentOS 6.x server as the root user.
+### Install required system packages
+    yum -y update
+    yum -y install epel-release
+    yum -y groupinstall 'Development Tools'
+    yum -y install git
+    yum -y install wget
+    yum -y install bzip2
+    yum -y install bzip2-devel
+    yum -y install tar
+    yum -y update gmp
+    yum -y install db4-devel
+    yum -y install db4-devel-static
+    yum -y install zlib
+    yum -y install zlib-devel
+    yum -y install gcc
+    yum -y install openssl-devel
+    yum -y install libxml2-devel
+    yum -y install libxslt-devel
+    yum -y install libcurl-devel
+    yum -y install sqlite-devel
+    yum -y install readline-devel
+    yum -y install db4-devel
+    yum -y install db4-devel-static
+    yum -y install ctags-etags
+    yum -y install tmux
+    yum -y install java-1.7.0-openjdk-devel
+    yum -y install docker-io
+    chkconfig docker on
 
-`yum -y update`
+    cd /tmp
+    wget http://python.org/ftp/python/2.7.6/Python-2.7.6.tgz && tar -xzvf Python-2.7.6.tgz -C /usr/local/src/
+    rm -rf Python-2.7.6.tgz
+    cd /usr/local/src/Python-2.7.6
+    ./configure --with-zlib --prefix=/usr/local && /usr/bin/make && /usr/bin/make altinstall
+    ln -s /usr/local/bin/python2.7 /usr/local/bin/python27
 
-`yum -y install epel-release`
+    cd /root
+    wget https://raw.githubusercontent.com/brainsik/virtualenv-burrito/master/virtualenv-burrito.sh
+    chmod +x virtualenv-burrito.sh
+    ./virtualenv-burrito.sh
+    chmod +x /root/.venvburrito/startup.sh
+    source /root/.venvburrito/startup.sh && mkvirtualenv --no-site-packages --python=/usr/local/bin/python27 ooiui
 
-`yum -y install docker-io`
+## Quick Start
+This quick-start is the recommended procedure for deploying the OOI UI stack
+### Host Setup
+* Make sure you have a Python 2.7.x virtual environment installed and running
+* Install docker-compose requirements:
 
-`chkconfig docker on`
+    `wget https://raw.githubusercontent.com/docker/fig/master/requirements.txt`
 
-`yum -y install git`
+    `pip install -r requirements.txt`
 
-* Install supervisord (optional)
+* Install docker-compose:
 
-`yum -y install python-setuptools`
+    `pip install docker-compose==1.1.0-rc2`
 
-`easy_install supervisor`
+### Run docker-compose to fetch and launch the entire OOI UI stack
+    wget https://raw.githubusercontent.com/oceanzus/ooi-ui-services-deploy/master/docker-compose.yml
 
-`echo_supervisord_conf > /etc/supervisord.conf`
+* Edit docker-compose.yml as necessary for the installation environment
 
-* Edit supervisord.conf appropriately
+### Run the OOI UI stack by executing:
+    docker-compose up
+### Stop the OOI UI stack
+    docker-compose stop
+### Reload the OOI UI stack (update all software)
+    docker-compose pull
 
-`vi /etc/rc.d/init.d/supervisord`
+***
 
-    #!/bin/bash
-
-    . /etc/init.d/functions
-
-    DAEMON=/usr/bin/supervisord
-    PIDFILE=/var/run/supervisord.pid
-
-    [ -x "$DAEMON" ] || exit 0
-
-    start() {
-            echo -n "Starting supervisord: "
-            if [ -f $PIDFILE ]; then
-                    PID=`cat $PIDFILE`
-                    echo supervisord already running: $PID
-                    exit 2;
-            else
-                    daemon  $DAEMON --pidfile=$PIDFILE -c /etc/supervisord.conf
-                    RETVAL=$?
-                    echo
-                    [ $RETVAL -eq 0 ] && touch /var/lock/subsys/supervisord
-                    return $RETVAL
-            fi
-
-    }
-
-    stop() {
-            echo -n "Shutting down supervisord: "
-            echo
-            killproc -p $PIDFILE supervisord
-            echo
-            rm -f /var/lock/subsys/supervisord
-            return 0
-    }
-
-    case "$1" in
-        start)
-            start
-            ;;
-        stop)
-            stop
-            ;;
-        status)
-            status supervisord
-            ;;
-        restart)
-            stop
-            start
-            ;;
-        *)
-            echo "Usage:  {start|stop|status|restart}"
-            exit 1
-            ;;
-    esac
-    exit $?
-
-`chmod 755 /etc/rc.d/init.d/supervisord`
-
-`easy_install superlance`
-
-* Make sure iptables is updated to allow port 9001
-
+## The OLD Way
 ## Step 1: Launch PostgreSQL Service
 ### Build Image or Fetch from DockerHub
 `git clone https://github.com/oceanzus/docker-postgis.git`
