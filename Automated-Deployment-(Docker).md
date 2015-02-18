@@ -65,7 +65,7 @@ This quick-start is the recommended procedure for deploying the OOI UI stack
     `pip install docker-compose==1.1.0-rc2`
 
 ### Run docker-compose to fetch and launch the entire OOI UI stack
-    wget https://raw.githubusercontent.com/oceanzus/ooi-ui-services-deploy/master/docker-compose.yml
+    wget https://raw.githubusercontent.com/oceanzus/ooi-ui-deployments/master/docker-compose.yml
 
 * Edit docker-compose.yml as necessary for the installation environment
 
