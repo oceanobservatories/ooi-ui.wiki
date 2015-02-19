@@ -35,6 +35,7 @@ These instructions are meant to be used on a CentOS 6.x server as the root user.
     yum -y install java-1.7.0-openjdk-devel
     yum -y install docker-io
     chkconfig docker on
+    service docker start
 
     cd /tmp
     wget http://python.org/ftp/python/2.7.6/Python-2.7.6.tgz && tar -xzvf Python-2.7.6.tgz -C /usr/local/src/
