@@ -1,20 +1,22 @@
 # Deployment Instructions  
 These instructions supplement the primary README.md  
 What is not covered in these instructions:  
-* Server setup
-* Virtual environment setup
+* CentOS Server setup
+* Database (postgresql) setup
+* Redis setup
+* Python virtual environment setup
 
 ## ooi-ui  
 
 It is recommended to perform a clean installation of the application.  
 
-Ensure changes in config.yml are migrated to config_local.yml if re-use of existing config_local.yml.  
+Ensure any changes in config.yml are migrated to config_local.yml if re-using an existing config_local.yml.  
 
 1. Get the code  
 
-    `git clone https://github.com/asascience-open/ooi-ui.git`
+    `git clone https://github.com/asascience-open/ooi-ui.git`  
 
-2. Edit the config.yml or config_local.yml to match your environment  
+2. Edit the config.yml or config_local.yml to match your environment.  
 
 3. Install python packages
 
@@ -28,4 +30,36 @@ Ensure changes in config.yml are migrated to config_local.yml if re-use of exist
 
 3. Start the app
 
-## ooi-ui-services
+## ooi-ui-services  
+
+It is recommended to perform a clean installation of the application.  
+
+This application depends on a pre-configured postgresql database.
+
+1. Get the code  
+
+    `git clone https://github.com/asascience-open/ooi-ui-services.git`  
+
+2. Edit the config.yml or config_local.yml to match your environment.  
+
+3. Install python packages
+
+   `pip install -r ooiservuces/requirements/deployment.txt`  
+
+4. Deploy the database  
+
+    * To perform first-time deployment run the following:  
+
+    `python ooiservices/manage.py deploy --password <admin-password> --psqluser <postgres authorized user> --production`
+
+    * To update the database and **SAVE** all existing users run the following:  
+
+    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users True`  
+
+    **OR**
+
+    * To update the database and **ERASE** all existing users run the following:  
+
+    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users False`  
+
+    * Start the app  
