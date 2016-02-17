@@ -16,6 +16,8 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
 
     `git clone https://github.com/asascience-open/ooi-ui.git`  
 
+    `git checkout <git hash, branch name or tag>`  
+
 2. Edit the config.yml or config_local.yml to match your environment.  
 
 3. Install python packages
@@ -39,6 +41,8 @@ This application depends on a pre-configured postgresql database.
 1. Get the code  
 
     `git clone https://github.com/asascience-open/ooi-ui-services.git`  
+
+    `git checkout <git hash, branch name or tag>`  
 
 2. Edit the config.yml or config_local.yml to match your environment.  
 
