@@ -3,7 +3,7 @@ These instructions supplement the primary README.md
 What is not covered in these instructions:  
 * CentOS Server setup
 * Database (postgresql) setup
-* Redis setup
+* Redis setup (remember to `redis-cli flushdb` on uframe state changes)
 * Python virtual environment setup
 
 ## ooi-ui-services  
