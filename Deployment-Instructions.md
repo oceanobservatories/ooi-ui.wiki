@@ -14,7 +14,11 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
 
 1. Get the code  
 
+    `cd <your working directory>`  
+
     `git clone https://github.com/asascience-open/ooi-ui.git`  
+
+    `cd ooi-ui`  
 
     `git checkout <git hash, branch name or tag>`  
 
@@ -40,7 +44,11 @@ This application depends on a pre-configured postgresql database.
 
 1. Get the code  
 
+    `cd <your working directory>`  
+
     `git clone https://github.com/asascience-open/ooi-ui-services.git`  
+
+    `cd ooi-ui-services`
 
     `git checkout <git hash, branch name or tag>`  
 
@@ -48,7 +56,7 @@ This application depends on a pre-configured postgresql database.
 
 3. Install python packages
 
-   `pip install -r ooiservuces/requirements/deployment.txt`  
+   `pip install -r ooiservices/requirements/deployment.txt`  
 
 4. Deploy the database  
 
@@ -66,6 +74,10 @@ This application depends on a pre-configured postgresql database.
 
     `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users False`  
 
-    * To also save the disabledstreams table append --save_disabled_streams True
+    * To also save the disabledstreams table append --save_disabled_streams True  
+
+    * **Typical usage during an upgrade:**
+
+    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users True --save_disabled_streams True`  
 
     * Start the app  
