@@ -6,6 +6,56 @@ What is not covered in these instructions:
 * Redis setup
 * Python virtual environment setup
 
+## ooi-ui-services  
+
+It is recommended to perform a clean installation of the application.  
+
+This application depends on a pre-configured postgresql database.
+
+1. Get the code  
+
+    `cd <your working directory>`  
+
+    `git clone https://github.com/asascience-open/ooi-ui-services.git`  
+
+    `cd ooi-ui-services`
+
+    `git checkout <git hash, branch name or tag>`  
+
+2. Edit the config.yml or config_local.yml to match your environment.  
+
+3. Install python packages
+
+   `pip install -r ooiservices/requirements/deployment.txt`  
+
+4. Deploy the database  
+
+    * _**ALWAYS CREATE A DATABASE BACKUP BEFORE PERFORMING ANY OF THE STEPS BELOW**_
+
+    * To perform **first-time** deployment run the following:  
+    _Note that this command should only be run once after initial database creation_
+
+    `python ooiservices/manage.py deploy --password <admin-password> --psqluser <postgres authorized user> --production`
+
+    * To update the database and **SAVE** all existing users run the following:  
+
+    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users True`  
+
+    **OR**
+
+    * To update the database and **ERASE** all existing users run the following:  
+
+    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users False`  
+
+    * To also save the disabledstreams table append --save_disabled_streams True  
+
+    * **Typical usage during an upgrade:**
+
+    `python ooiservices/manage.py rebuild_schema --schema ooiui --schema_owner postgres --save_users True --save_disabled_streams True`  
+
+5. Start the app  
+
+
 ## ooi-ui  
 
 It is recommended to perform a clean installation of the application.  
@@ -35,49 +85,3 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
     `grunt`  
 
 5. Start the app
-
-## ooi-ui-services  
-
-It is recommended to perform a clean installation of the application.  
-
-This application depends on a pre-configured postgresql database.
-
-1. Get the code  
-
-    `cd <your working directory>`  
-
-    `git clone https://github.com/asascience-open/ooi-ui-services.git`  
-
-    `cd ooi-ui-services`
-
-    `git checkout <git hash, branch name or tag>`  
-
-2. Edit the config.yml or config_local.yml to match your environment.  
-
-3. Install python packages
-
-   `pip install -r ooiservices/requirements/deployment.txt`  
-
-4. Deploy the database  
-
-    * To perform first-time deployment run the following:  
-
-    `python ooiservices/manage.py deploy --password <admin-password> --psqluser <postgres authorized user> --production`
-
-    * To update the database and **SAVE** all existing users run the following:  
-
-    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users True`  
-
-    **OR**
-
-    * To update the database and **ERASE** all existing users run the following:  
-
-    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users False`  
-
-    * To also save the disabledstreams table append --save_disabled_streams True  
-
-    * **Typical usage during an upgrade:**
-
-    `python ooiservices/manage.py rebuild_schema --schema ooiui --schema_owner postgres --save_users True --save_disabled_streams True`  
-
-5. Start the app  
