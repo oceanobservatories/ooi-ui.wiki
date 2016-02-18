@@ -66,4 +66,6 @@ This application depends on a pre-configured postgresql database.
 
     `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users False`  
 
+    * To also save the disabledstreams table append --save_disabled_streams True
+
     * Start the app  
