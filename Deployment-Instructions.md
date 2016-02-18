@@ -34,7 +34,7 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
     `bower install`  
     `grunt`  
 
-3. Start the app
+5. Start the app
 
 ## ooi-ui-services  
 
@@ -78,6 +78,6 @@ This application depends on a pre-configured postgresql database.
 
     * **Typical usage during an upgrade:**
 
-    `python ooiservices/manage.py rebuild_schema --schema <ooiui or per DBA> --schema_owner <postgres or per DBA> --save_users True --save_disabled_streams True`  
+    `python ooiservices/manage.py rebuild_schema --schema ooiui --schema_owner postgres --save_users True --save_disabled_streams True`  
 
-    * Start the app  
+5. Start the app  
