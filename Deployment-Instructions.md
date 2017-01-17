@@ -10,6 +10,8 @@ What is not covered in these instructions:
 
 It is recommended to perform a clean installation of the application.  
 
+Ensure any changes in config.yml are migrated to config_local.yml if re-using an existing config_local.yml.  
+
 This application depends on a pre-configured postgresql database.
 
 1. Get the code  
@@ -54,6 +56,20 @@ This application depends on a pre-configured postgresql database.
     `python ooiservices/manage.py rebuild_schema --schema ooiui --schema_owner postgres --save_users True --save_disabled_streams True`  
 
 5. Start the app  
+
+    `python ooiservices/manage.py runserver`
+
+6. Bootstrap the Redis cache
+
+    `redis-cli -h <redis ip address> flushdb`
+    
+    `cd <temporary log directory of choice>`
+
+    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/assets > asset_log.txt`
+
+    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_stream_cache > stream_log.txt`
+
+    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_toc_rds > toc_log.txt`
 
 
 ## ooi-ui  
