@@ -14,6 +14,8 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
 
 This application depends on a pre-configured postgresql database.
 
+_**Python version 2.7.9 required**_
+
 1. Get the code  
 
     `cd <your working directory>`  
