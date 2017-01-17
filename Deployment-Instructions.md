@@ -4,7 +4,7 @@ What is not covered in these instructions:
 * CentOS Server setup
 * Database (postgresql) setup
 * Redis setup (remember to `redis-cli flushdb` on uframe state changes)
-* Python virtual environment setup
+* Python virtual environment setup ([Python Version 2.7.9](https://github.com/asascience-open/ooi-ui/wiki/Python-Upgrade-Notes))
 
 ## ooi-ui-services  
 
