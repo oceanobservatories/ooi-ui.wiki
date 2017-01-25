@@ -57,11 +57,14 @@ _**Python version 2.7.9 required**_
 
     `python ooiservices/manage.py rebuild_schema --schema ooiui --schema_owner postgres --save_users True --save_disabled_streams True`  
 
-5. Start the app  
+5. Start the app manually (uwsgi option available)
 
     `python ooiservices/manage.py runserver`
 
 6. Bootstrap the Redis cache
+
+* Wait until each curl command completes before starting the next one.
+* After last curl command proceed to ooi-ui setup.
 
     `redis-cli -h <redis ip address> flushdb`
     
@@ -102,4 +105,6 @@ Ensure any changes in config.yml are migrated to config_local.yml if re-using an
     `bower install`  
     `grunt`  
 
-5. Start the app
+5. Start the app manually (uwsgi option available)
+
+    `python app.py -s`
