@@ -76,6 +76,8 @@ _**Python version 2.7.9 required**_
 
     `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_toc_rds > toc_log.txt`
 
+    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_large_format_index > build_large_format_index_log.txt`
+
 
 ## ooi-ui  
 
