@@ -1,7 +1,7 @@
-##Chronological order of execution in order to upgrade from 2.7.x to python 2.7.9
+## Chronological order of execution in order to upgrade from 2.7.x to python 2.7.9
 
 
-###Log in as the root user (sudo just won’t do for this)
+### Log in as the root user (sudo just won’t do for this)
 
     `cd /tmp`
 
@@ -14,14 +14,14 @@
     `./configure --with-zlib --prefix=/usr/local && /usr/bin/make && /usr/bin/make altinstall`
 
 
-###Install/upgrade npm, bower and grunt
+### Install/upgrade npm, bower and grunt
 
     `npm install -g grunt-cli`
 
     `npm install -g bower`
 
 
-###Log in using non-root account with sudo privileges and create new virtualenv:
+### Log in using non-root account with sudo privileges and create new virtualenv:
 
     `cd ~/`
 
@@ -32,7 +32,7 @@
     `workon ooiui279`
 
 
-###Change the virtualenv path in the supervisor files to use the ooiui279 location
+### Change the virtualenv path in the supervisor files to use the ooiui279 location
 
     `sudo vi /etc/supervisor/conf.d/ooi-ui.conf`
 
@@ -41,7 +41,7 @@
     `pip install supervisor`
 
 
-###Restart supervisor
+### Restart supervisor
 
     `ps -ef | grep supervisord`
 
@@ -50,7 +50,7 @@
     `sudo supervisord --pidfile=/var/run/supervisord.pid -c /etc/supervisor/supervisord.conf`
 
 
-###Install ooi-ui and ooi-ui-services dependencies
+### Install ooi-ui and ooi-ui-services dependencies
 
     `pip install -r ooi-ui-services/ooiservices/requirements/common.txt`
 
@@ -59,7 +59,7 @@
     `pip install -r ooi-ui/requirements.txt`
 
 
-###Refresh node and bower dependencies
+### Refresh node and bower dependencies
 
     `cd ~/ooi-ui`
 
