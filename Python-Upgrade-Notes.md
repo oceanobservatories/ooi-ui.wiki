@@ -5,8 +5,9 @@
 
     `cd /tmp`
 
-    `wget http://python.org/ftp/python/2.7.9/Python-2.7.9.tgz && tar -xzvf Python-2.7.9.tgz -C /usr/local/src/
-rm -rf Python-2.7.9.tgz`
+    `wget http://python.org/ftp/python/2.7.9/Python-2.7.9.tgz && tar -xzvf Python-2.7.9.tgz -C /usr/local/src/`
+
+    `rm -rf Python-2.7.9.tgz`
 
     `cd /usr/local/src/Python-2.7.9`
 
