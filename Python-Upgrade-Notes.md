@@ -16,9 +16,9 @@
 
 ### Install/upgrade npm, bower and grunt
 
-    `npm install -g grunt-cli`
+    npm install -g grunt-cli
 
-    `npm install -g bower`
+    npm install -g bower
 
 
 ### Log in using non-root account with sudo privileges and create new virtualenv:
