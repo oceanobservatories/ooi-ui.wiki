@@ -3,15 +3,15 @@
 
 ### Log in as the root user (sudo just won’t do for this)
 
-    `cd /tmp`
+    cd /tmp
 
-    `wget http://python.org/ftp/python/2.7.9/Python-2.7.9.tgz && tar -xzvf Python-2.7.9.tgz -C /usr/local/src/`
+    wget http://python.org/ftp/python/2.7.9/Python-2.7.9.tgz && tar -xzvf Python-2.7.9.tgz -C /usr/local/src/
 
-    `rm -rf Python-2.7.9.tgz`
+    rm -rf Python-2.7.9.tgz
 
-    `cd /usr/local/src/Python-2.7.9`
+    cd /usr/local/src/Python-2.7.9
 
-    `./configure --with-zlib --prefix=/usr/local && /usr/bin/make && /usr/bin/make altinstall`
+    ./configure --with-zlib --prefix=/usr/local && /usr/bin/make && /usr/bin/make altinstall
 
 
 ### Install/upgrade npm, bower and grunt
@@ -23,48 +23,48 @@
 
 ### Log in using non-root account with sudo privileges and create new virtualenv:
 
-    `cd ~/`
+    cd ~/
 
-    `deactivate`
+    deactivate
 
-    `mkvirtualenv --no-site-packages --python=/usr/local/bin/python27 ooiui279`
+    mkvirtualenv --no-site-packages --python=/usr/local/bin/python27 ooiui279
 
-    `workon ooiui279`
+    workon ooiui279
 
 
 ### Change the virtualenv path in the supervisor files to use the ooiui279 location
 
-    `sudo vi /etc/supervisor/conf.d/ooi-ui.conf`
+    sudo vi /etc/supervisor/conf.d/ooi-ui.conf
 
-    `sudo vi /etc/supervisor/conf.d/ooi-ui-services.conf`
+    sudo vi /etc/supervisor/conf.d/ooi-ui-services.conf
 
-    `pip install supervisor`
+    pip install supervisor
 
 
 ### Restart supervisor
 
-    `ps -ef | grep supervisord`
+    ps -ef | grep supervisord
 
-    `kill -9 <PID>`
+    kill -9 <PID>
 
-    `sudo supervisord --pidfile=/var/run/supervisord.pid -c /etc/supervisor/supervisord.conf`
+    sudo supervisord --pidfile=/var/run/supervisord.pid -c /etc/supervisor/supervisord.conf
 
 
 ### Install ooi-ui and ooi-ui-services dependencies
 
-    `pip install -r ooi-ui-services/ooiservices/requirements/common.txt`
+    pip install -r ooi-ui-services/ooiservices/requirements/common.txt
 
-    `pip install -r ooi-ui-services/ooiservices/requirements/deployment.txt`
+    pip install -r ooi-ui-services/ooiservices/requirements/deployment.txt
 
-    `pip install -r ooi-ui/requirements.txt`
+    pip install -r ooi-ui/requirements.txt
 
 
 ### Refresh node and bower dependencies
 
-    `cd ~/ooi-ui`
+    cd ~/ooi-ui
 
-    `npm install`
+    npm install
 
-    `bower install`
+    bower install
 
-    `grunt`
+    grunt
