@@ -70,13 +70,19 @@ _**Python version 2.7.9 required**_
     
     `cd <temporary log directory of choice>`
 
-    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/assets > asset_log.txt`
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_assets_cache > asset_log.txt`
 
-    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_large_format_index > build_large_format_index_log.txt`
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_stream_cache > stream_cache_log.txt`
 
-    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_stream_cache > stream_log.txt`
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_toc_rds > build_toc_rds_log.txt`
 
-    `curl -H "Content-Type: application/json" -X GET <ooi-ui-services ip address>:4000/uframe/build_toc_rds > toc_log.txt`
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_instrument_list > instrument_list_log.txt`
+
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_large_format_files > build_large_format_files_log.txt`
+
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_large_format_index > build_large_format_index_log.txt`
+
+    `curl -H "Content-Type: application/json" -X GET 127.0.0.1:4000/uframe/build_cam_images >  build_cam_images_log.txt`
 
 
 ## ooi-ui  
